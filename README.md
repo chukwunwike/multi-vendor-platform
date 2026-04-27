@@ -1,66 +1,83 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# 🛒 Multi-Vendor E-Commerce Platform
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+A production-ready multi-vendor marketplace built with **Laravel 11**. Features role-based access control, vendor approval workflows, shopping cart, order processing, wallet system with commission handling, and a RESTful API.
 
-## About Laravel
+![Laravel](https://img.shields.io/badge/Laravel-11-FF2D20?style=flat-square&logo=laravel&logoColor=white)
+![PHP](https://img.shields.io/badge/PHP-8.2+-777BB4?style=flat-square&logo=php&logoColor=white)
+![License](https://img.shields.io/badge/License-MIT-green?style=flat-square)
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+---
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+## ✨ Features
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+### Multi-Role System
+- **Admin** — Platform management, vendor approval/rejection/suspension, analytics
+- **Vendor** — Product management, order fulfillment, wallet & earnings
+- **Customer** — Browse, search, cart, checkout, order history
 
-## Learning Laravel
+### Vendor Workflow
+- Registration with shop profile → Admin approval → Product management access
+- Vendor suspension deactivates all products automatically
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+### Shopping & Checkout
+- Cart supports guest (session) and authenticated users with auto-merge on login
+- Real-time stock validation at cart add, checkout, and inside the transaction
+- Mock Stripe payment integration (production-ready swap)
 
-You may also try the [Laravel Bootcamp](https://bootcamp.laravel.com), where you will be guided through building a modern Laravel application from scratch.
+### Wallet System
+- Atomic credit/debit with pessimistic locking (`lockForUpdate()`)
+- Configurable platform commission (default 10%)
+- Auto-credit vendor wallet on order delivery
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+### RESTful API
+- Sanctum token auth, product listing with search/filter/sort/pagination
+- API Resources for consistent JSON responses, rate limiting (60 req/min)
 
-## Laravel Sponsors
+---
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+## 🛠️ Tech Stack
 
-### Premium Partners
+| Layer | Technology |
+|-------|-----------|
+| Backend | Laravel 11, PHP 8.2+ |
+| Database | SQLite (local) / MySQL (prod) |
+| Auth | Sanctum (API), Session (Web) |
+| Frontend | Blade, Bootstrap 5, Chart.js |
+| Payments | Stripe (mock integration) |
 
-- **[Vehikl](https://vehikl.com/)**
-- **[Tighten Co.](https://tighten.co)**
-- **[WebReinvent](https://webreinvent.com/)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel/)**
-- **[Cyber-Duck](https://cyber-duck.co.uk)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Jump24](https://jump24.co.uk)**
-- **[Redberry](https://redberry.international/laravel/)**
-- **[Active Logic](https://activelogic.com)**
-- **[byte5](https://byte5.de)**
-- **[OP.GG](https://op.gg)**
+---
 
-## Contributing
+## 📊 Database (13 Models, 12 Migrations)
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+`users` · `vendor_profiles` · `categories` · `products` · `product_images` · `carts` · `cart_items` · `orders` · `order_items` · `payments` · `wallets` · `wallet_transactions` · `reviews`
 
-## Code of Conduct
+**Key patterns**: Pessimistic locking, soft deletes, state machine (order status), fulltext search, self-referencing categories.
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+---
 
-## Security Vulnerabilities
+## 🚀 Setup
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+```bash
+git clone https://github.com/chukwunwike/multi-vendor-platform.git
+cd multi-vendor-platform
+composer install
+cp .env.example .env
+php artisan key:generate
+php artisan migrate --seed
+php artisan serve
+```
 
-## License
+### Demo Accounts
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+| Role | Email | Password |
+|------|-------|----------|
+| Admin | admin@multivendor.test | password |
+| Vendor (approved) | vendor@multivendor.test | password |
+| Customer | customer@multivendor.test | password |
+| Vendor (pending) | pending@multivendor.test | password |
+
+---
+
+## 📝 License
+
+Open-source under the [MIT License](LICENSE).
